@@ -24,6 +24,13 @@ EOT
     ])
     error_message = "all of: alpha numeric characters optionally separated by '-' only are allowed; must be between 5 and 49 characters"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.container_registry_cache_rule_lookup : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.container_registry_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
 }
 
